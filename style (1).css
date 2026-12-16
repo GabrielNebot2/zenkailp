@@ -14,12 +14,72 @@ body{margin:0}
 #formulario-pre-inscricao button{width:100%;min-height:50px;margin-top:4px;border:0;border-radius:6px;background:#ed2939;color:#fff;font-family:Oswald,sans-serif;font-size:clamp(18px,1.6vw,24px);font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
 #formulario-pre-inscricao button:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(237,41,57,.45)}
 
-.hc-right{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;overflow:hidden;background:#050505;color:#fff}
-.hc-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.hc-right::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.hc-right h2,.hc-right p{position:relative;z-index:1;margin:0;font-family:Oswald,sans-serif;text-transform:uppercase}
-.hc-right h2{color:#ed2939;font-size:clamp(40px,4.6vw,70px);line-height:.95}
-.hc-right p{font-size:15px;font-weight:700}
+.hc-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 28px 28px 32px;
+  overflow: hidden;
+  background: #050505;
+  color: #fff;
+}
+
+.hc-right img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.06);
+  transform-origin: center center;
+  transition: opacity 0.35s ease;
+}
+
+.hc-right::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.84));
+  pointer-events: none;
+}
+
+.hc-right h2,
+.hc-right p {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+
+.hc-right h2 {
+  margin: 0;
+  color: #ed2939;
+  font-family: Oswald, sans-serif;
+  font-size: clamp(40px, 4.6vw, 70px);
+  line-height: 0.95;
+  letter-spacing: 0;
+  font-stretch: normal;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.hc-right p {
+  margin: 4px 0 0;
+  color: #fff;
+  font-family: Oswald, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.is-trocando {
+  opacity: 0.15;
+}
 @media (max-width:900px){.hc{grid-template-columns:1fr}.hc-right{order:-1;min-height:360px}}
 
 .card2{box-sizing:border-box;width:100%;border-radius:10px;overflow:hidden;background:#f7f4df;color:#050505;box-shadow:0 24px 60px rgba(0,0,0,.5)}

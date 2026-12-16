@@ -31,9 +31,9 @@
 </form>
 </div>
 <div class="hc-right">
-<img src="fotos/primitivo-equipe.jpg" alt="Professor Primitivo, sócio e fundador da Zenkai">
-<h2>PRIMITIVO</h2>
-<p>Professor, sócio e fundador.</p>
+  <img id="hc-img" src="assets/primitivo.jpg" alt="Primitivo - Zenkai Fight Club">
+  <h2 id="hc-nome">PRIMITIVO</h2>
+  <p id="hc-cargo">PROFESSOR, SÓCIO E FUNDADOR.</p>
 </div>
 </div>
 </div></section>
@@ -146,6 +146,55 @@ document.getElementById('formulario-pre-inscricao').addEventListener('submit',fu
 document.documentElement.classList.add('js');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+<script>
+const slidesEquipe = [
+  {
+    src: "fotos/primitivo-equipe.jpg",
+    alt: "Primitivo - Zenkai Fight Club",
+    nome: "PRIMITIVO",
+    cargo: "PROFESSOR, SÓCIO E FUNDADOR."
+  },
+  {
+    src: "fotos/danilo.jpg",
+    alt: "Danilo - Zenkai Fight Club",
+    nome: "DANILO",
+    cargo: "CEO E SÓCIO."
+  },
+  {
+    src: "fotos/michel-extra.jpg",
+    alt: "Michel - Zenkai Fight Club",
+    nome: "MICHEL",
+    cargo: "PROFESSOR E SÓCIO."
+  }
+];
+
+const imgEl = document.getElementById("hc-img");
+const nomeEl = document.getElementById("hc-nome");
+const cargoEl = document.getElementById("hc-cargo");
+
+let indiceAtual = 0;
+const intervaloMs = 6000; 
+
+setInterval(() => {
+  indiceAtual = (indiceAtual + 1) % slidesEquipe.length;
+  const item = slidesEquipe[indiceAtual];
+
+  imgEl.classList.add("is-trocando");
+  nomeEl.classList.add("is-trocando");
+  cargoEl.classList.add("is-trocando");
+
+  setTimeout(() => {
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+    nomeEl.textContent = item.nome;
+    cargoEl.textContent = item.cargo;
+
+    imgEl.classList.remove("is-trocando");
+    nomeEl.classList.remove("is-trocando");
+    cargoEl.classList.remove("is-trocando");
+  }, 220);
+}, intervaloMs);
 </script>
 </body>
 </html>

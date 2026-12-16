@@ -31,7 +31,7 @@
 </form>
 </div>
 <div class="hc-right">
-  <img id="hc-img" src="assets/primitivo.jpg" alt="Primitivo - Zenkai Fight Club">
+  <img id="hc-img" src="fotos/primitivo-equipe.jpg" alt="Primitivo - Zenkai Fight Club">
   <h2 id="hc-nome">PRIMITIVO</h2>
   <p id="hc-cargo">PROFESSOR, SÓCIO E FUNDADOR.</p>
 </div>
@@ -169,12 +169,16 @@ const slidesEquipe = [
   }
 ];
 
+slidesEquipe.forEach((s) => {
+  const img = new Image();
+  img.src = s.src;
+});
+
 const imgEl = document.getElementById("hc-img");
 const nomeEl = document.getElementById("hc-nome");
 const cargoEl = document.getElementById("hc-cargo");
 
 let indiceAtual = 0;
-const intervaloMs = 6000; 
 
 setInterval(() => {
   indiceAtual = (indiceAtual + 1) % slidesEquipe.length;
@@ -194,7 +198,7 @@ setInterval(() => {
     nomeEl.classList.remove("is-trocando");
     cargoEl.classList.remove("is-trocando");
   }, 220);
-}, intervaloMs);
+}, 3500);
 </script>
 </body>
 </html>
